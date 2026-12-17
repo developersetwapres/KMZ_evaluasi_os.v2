@@ -5,6 +5,7 @@ use App\Http\Controllers\PenilaianController;
 use App\Http\Controllers\PenugasanPenilaiController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\MasterPegawaiController;
+use App\Models\PenugasanPenilai;
 use App\Services\Uploadfile\FotoUserService;
 use Illuminate\Support\Facades\Route;
 
@@ -53,6 +54,9 @@ Route::middleware(['auth', 'verified', 'role:administrator'])->group(function ()
     Route::post('/dashboard/penugasan-peer/reset/{PenugasanPenilai:uuid}', [PenugasanPenilaiController::class, 'reset'])->name('penugasan.reset');
 
     Route::post('/upload-temp-image', [FotoUserService::class, 'uploadTempImage'])->name('upload.tempImage');
+
+
+    Route::get('/dashboard/administrator', [PenugasanPenilaiController::class, 'evaluatorDebug'])->name('penugasan.debug');
 });
 
 require __DIR__ . '/settings.php';

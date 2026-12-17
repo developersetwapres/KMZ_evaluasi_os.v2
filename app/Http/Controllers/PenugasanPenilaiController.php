@@ -370,4 +370,29 @@ class PenugasanPenilaiController extends Controller
 
         return Inertia::render('admin/saranperbaikan/page', $data);
     }
+
+    public function evaluatorDebug()
+    {
+        $penugasan = PenugasanPenilai::with([
+            'outsourcings',
+            'evaluators.userable',
+            'siklus',
+            'bobotSkor',
+        ])->get()->map(function ($item) {
+            return [
+                'outsourcing_name' => $item->outsourcings?->name,
+                'outsourcing_nip' => $item->outsourcings?->nip,
+                'tipe_penilai' => $item->tipe_penilai,
+                'status' => $item->status,
+                'uuid' => $item->uuid,
+                'evaluator_name' => $item->evaluators?->userable?->name,
+                'evaluator_nip' => $item->evaluators?->userable?->nip,
+                'catatan' => $item->catatan,
+                'siklus' => $item->siklus?->title,
+                'bobot_skor' => $item->bobotSkor?->bobot,
+            ];
+        });
+
+        return view('debug.evaluator', compact('penugasan'));
+    }
 }
